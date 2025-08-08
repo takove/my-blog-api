@@ -45,7 +45,6 @@ export class UsersService {
   update(id: string, changes: UpdateUserDto): User {
     const position = this.findOne(id);
     const currentData = this.users[position];
-    // ✅ Clonación explícita campo por campo
     const updatedUser: User = {
       id: currentData.id,
       name: changes.name !== undefined ? changes.name : currentData.name,
