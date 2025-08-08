@@ -1,6 +1,8 @@
 import { Controller, Get, Param, Post, Body, Delete, Put } from '@nestjs/common';
 import { CreateUserDto, UpdateUserDto } from './user.dto';
 import { UsersService } from './users.service';
+import { Env } from './env.model';
+import { ConfigService } from '@nestjs/config';
 
 interface User {
   id: string;
@@ -10,11 +12,15 @@ interface User {
 
 @Controller('users')
 export class UsersController {
-
-  constructor(private usersService: UsersService) {}
+  constructor(
+    private usersService: UsersService,
+    private configService: ConfigService<Env>,
+  ) {}
 
   @Get()
   getUsers(): User[] {
+    console.log(`Server is running on port: ${this.configService.get('PORT', { infer: true })}`);
+
     return this.usersService.findAll();
   }
 
